@@ -1,6 +1,6 @@
 # vsa-consumer-dotnet
 
-A set of sample apps for the Umpire VSA framework of [vsa-template](https://github.com/MgCohen/vsa-template). Each sample is a separate .NET app that uses only the published Umpire packages. CI builds and tests each sample, so the repo is also the release check of Umpire for .NET.
+A set of sample apps for the Umpire VSA framework of [vsa-template](https://github.com/abox-labs/vsa). Each sample is a separate .NET app that uses only the published Umpire packages. CI builds and tests each sample, so the repo is also the release check of Umpire for .NET.
 
 ## Samples
 
@@ -33,4 +33,4 @@ To start your own app from a sample, copy its folder. Do not copy the repo root.
 
 ## Umpire version
 
-All samples use Umpire `0.2.0-preview.25`. To change the version of one sample, run `dotnet tool exec Umpire.Cli@<version> -y -- update` in its folder.
+All samples use Umpire `0.2.0-preview.43`. To change the version of one sample, run `dotnet tool exec Umpire.Cli@<version> -y -- update` in its folder.

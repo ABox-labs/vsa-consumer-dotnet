@@ -65,4 +65,4 @@ dotnet test --solution Tested.slnx
 dotnet run --project Tested.csproj
 ```
 
-The Umpire tool also runs the tests: `dotnet tool exec Umpire.Cli@0.2.0-preview.25 -y -- test`. The app runs on `http://localhost:5080`.
+The Umpire tool also runs the tests: `dotnet tool exec Umpire.Cli@0.2.0-preview.43 -y -- test`. The app runs on `http://localhost:5080`.

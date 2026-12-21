@@ -6,8 +6,8 @@
     <ImplicitUsings>enable</ImplicitUsings>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="Umpire.Vsa" Version="0.2.0-preview.25" />
-    <PackageReference Include="Umpire.Console" Version="0.2.0-preview.25" />
-    <PackageReference Include="Umpire.Engine" Version="0.2.0-preview.25" PrivateAssets="all" />
+    <PackageReference Include="Umpire.Vsa" Version="0.2.0-preview.43" />
+    <PackageReference Include="Umpire.Console" Version="0.2.0-preview.43" />
+    <PackageReference Include="Umpire.Engine" Version="0.2.0-preview.43" PrivateAssets="all" />
   </ItemGroup>
 </Project>

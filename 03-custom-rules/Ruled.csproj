@@ -5,7 +5,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="Umpire.Web" Version="0.2.0-preview.25" />
-    <PackageReference Include="Umpire.Engine" Version="0.2.0-preview.25" PrivateAssets="all" />
+    <PackageReference Include="Umpire.Web" Version="0.2.0-preview.43" />
+    <PackageReference Include="Umpire.Engine" Version="0.2.0-preview.43" PrivateAssets="all" />
   </ItemGroup>
 </Project>

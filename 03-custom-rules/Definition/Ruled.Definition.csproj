@@ -5,6 +5,6 @@
     <ImplicitUsings>enable</ImplicitUsings>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="Umpire.Vsa.Definition" Version="0.2.0-preview.25" PrivateAssets="all" />
+    <PackageReference Include="Umpire.Vsa.Definition" Version="0.2.0-preview.43" PrivateAssets="all" />
   </ItemGroup>
 </Project>

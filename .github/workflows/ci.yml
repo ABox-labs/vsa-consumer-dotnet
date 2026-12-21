@@ -31,7 +31,7 @@ jobs:
     env:
       # The nuget.config of each sample reads the token of the Umpire feed from GITHUB_TOKEN.
       GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      UMPIRE_VERSION: 0.2.0-preview.25
+      UMPIRE_VERSION: 0.2.0-preview.43
     steps:
       - uses: actions/checkout@v4
 
