@@ -1,8 +1,8 @@
 namespace Terminal.Features.Counter;
 
+using ABox.Vsa.Modules;
 using Microsoft.Extensions.DependencyInjection;
 using Terminal.Features.Counter.Infrastructure;
-using Umpire.Kernels;
 
 public sealed class CounterModule : Module {
     protected override void Configure(IServiceCollection services) {

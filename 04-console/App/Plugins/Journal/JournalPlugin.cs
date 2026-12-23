@@ -1,5 +1,5 @@
 namespace Terminal.Plugins.Journal;
 
-using Umpire.Vsa.Composition;
+using ABox.Vsa.Modules;
 
 public sealed class JournalPlugin : Plugin;
