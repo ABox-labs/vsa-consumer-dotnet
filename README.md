@@ -1,6 +1,6 @@
 # vsa-consumer-dotnet
 
-A set of sample apps for the Umpire VSA framework of [vsa-template](https://github.com/MgCohen/vsa-template). Each sample is a separate .NET app that uses only the published Umpire packages. CI builds and tests each sample, so the repo is also the release check of Umpire for .NET.
+A set of sample apps for VSA. Each sample is a separate .NET app that uses only published packages. `04-console` uses the [ABox VSA](https://github.com/ABox-labs/vsa) packages of nuget.org. The other samples use the Umpire packages of [vsa-legacy](https://github.com/ABox-labs/vsa-legacy). CI builds and tests each sample, so the repo is also the release check of VSA for .NET.
 
 ## Samples
 
@@ -9,14 +9,14 @@ A set of sample apps for the Umpire VSA framework of [vsa-template](https://gith
 | [`01-minimal`](01-minimal) | `Minimal` | The smallest web app: 1 feature, 1 plugin, 1 view |
 | [`02-tests`](02-tests) | `Tested` | The app of 01 with custom tests |
 | [`03-custom-rules`](03-custom-rules) | `Ruled` | Rule values and one custom architecture rule |
-| [`04-console`](04-console) | `Terminal` | The feature of 01 in a console host |
+| [`04-console`](04-console) | `Terminal` | The feature of 01 on the console, with the ABox packages |
 | [`05-pack-variant`](05-pack-variant) | `Variant` | A full custom architecture: a pack variant |
 
 Each sample has the same `Counter` feature. A diff between two samples shows only the topic of the sample.
 
 ## Use a sample
 
-Each sample is independent. It has its own `nuget.config`, `Directory.Build.props`, `.umpireconfig`, `.gitignore` and solution. The repo root has no build files.
+Each sample is independent, with its own build files and solution. The repo root has no build files. For `04-console`, use the steps of its `README.md`. For the other samples:
 
 1. Set the token for GitHub Packages. The feed needs a token, also for public packages:
    ```bash
@@ -33,4 +33,4 @@ To start your own app from a sample, copy its folder. Do not copy the repo root.
 
 ## Umpire version
 
-All samples use Umpire `0.2.0-preview.25`. To change the version of one sample, run `dotnet tool exec Umpire.Cli@<version> -y -- update` in its folder.
+All samples except `04-console` use Umpire `0.2.0-preview.25`. To change the version of one sample, run `dotnet tool exec Umpire.Cli@<version> -y -- update` in its folder.

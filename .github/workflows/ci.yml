@@ -1,5 +1,6 @@
-# Builds and tests each sample with the published Umpire packages from GitHub Packages.
-# Each build runs the architecture check of the sample (Umpire.Engine).
+# Builds and tests each sample with the published packages.
+# The job sample uses the Umpire packages of GitHub Packages, and each build runs the architecture check (Umpire.Engine).
+# The job console uses the ABox packages of nuget.org and the umpire tool.
 name: CI
 
 on:
@@ -22,7 +23,6 @@ jobs:
           - { folder: 01-minimal, solution: Minimal.slnx, tests: false }
           - { folder: 02-tests, solution: Tested.slnx, tests: true }
           - { folder: 03-custom-rules, solution: Ruled.slnx, tests: false }
-          - { folder: 04-console, solution: Terminal.slnx, tests: false }
           - { folder: 05-pack-variant, solution: Variant.slnx, tests: false }
     name: ${{ matrix.folder }}
     defaults:
@@ -43,3 +43,25 @@ jobs:
       - run: dotnet build ${{ matrix.solution }}
       - if: matrix.tests
         run: dotnet tool exec Umpire.Cli@$UMPIRE_VERSION -y -- test
+
+  console:
+    runs-on: ubuntu-latest
+    name: 04-console
+    defaults:
+      run:
+        working-directory: 04-console
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - run: dotnet build Terminal.slnx
+      - name: Run the operation
+        shell: bash
+        run: |
+          dotnet run --no-build -- counter increment --times 2 | tee output.txt
+          grep "Count: 2" output.txt
+      - run: dotnet tool restore
+      - run: dotnet umpire validate
