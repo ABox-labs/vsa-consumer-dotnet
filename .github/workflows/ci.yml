@@ -58,6 +58,10 @@ jobs:
           dotnet-version: 10.0.x
 
       - run: dotnet build Terminal.slnx
-      - run: dotnet run --no-build -- counter increment --times 2 | grep "Count: 2"
+      - name: Run the operation
+        shell: bash
+        run: |
+          dotnet run --no-build -- counter increment --times 2 | tee output.txt
+          grep "Count: 2" output.txt
       - run: dotnet tool restore
       - run: dotnet umpire validate
