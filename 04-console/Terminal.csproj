@@ -7,7 +7,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="ABox.Vsa" Version="0.1.0-preview.2" />
-    <PackageReference Include="ABox.Vsa.Rules" Version="0.1.0-preview.2" ExcludeAssets="runtime" PrivateAssets="all" />
+    <PackageReference Include="ABox.Vsa" Version="0.1.0-preview.3" />
+    <PackageReference Include="ABox.Vsa.Rules" Version="0.1.0-preview.3" ExcludeAssets="runtime" PrivateAssets="all" />
   </ItemGroup>
 </Project>

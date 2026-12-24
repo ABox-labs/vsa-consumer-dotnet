@@ -21,7 +21,7 @@ flowchart LR
 | `apphost.json` | The host, the setup method and the root of the operation names |
 | `.umpireconfig` | The architecture: `VsaArchitecture` |
 | `.config/dotnet-tools.json` | The version of the `umpire` tool |
-| `App/TerminalSetup.cs` | `AddVsa` installs the modules |
+| `App/TerminalSetup.cs` | `VsaKernel` installs the modules |
 | `App/Features/Counter/CounterModule.cs` | Registers `CountStore` and `CountWriter` |
 | `App/Features/Counter/Infrastructure/` | The value in memory, and the output |
 | `App/Features/Counter/Slices/Increment/` | Command, handler, response |
