@@ -1,5 +1,3 @@
-namespace Minimal.Features.Counter.Slices.Increment;
+namespace Minimal.App.Features.Counter.Slices.Increment;
 
-using Umpire.Vsa.Contracts.Requests;
-
-public sealed record IncrementResponse(int Value) : IResponse;
+public sealed record IncrementResponse(int Value);

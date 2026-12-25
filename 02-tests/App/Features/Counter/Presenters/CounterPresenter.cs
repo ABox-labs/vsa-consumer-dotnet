@@ -1,18 +1,26 @@
-namespace Tested.Features.Counter.Presenters;
+using ABox.Messages.Bus;
+using ABox.Messages.Envelopes.Results;
+using ABox.Vsa.Presenters;
+using Tested.App.Features.Counter.Slices.Increment;
 
-using Tested.Features.Counter.Slices.Increment;
-using Umpire.Messages.Contracts;
-using Umpire.Vsa.Presenters;
+namespace Tested.App.Features.Counter.Presenters;
 
-public sealed class CounterPresenter(IBus bus) : Presenter(bus) {
+public sealed class CounterPresenter(IBus bus): Presenter(bus)
+{
     public int Value { get; private set; }
+
     public OpState Increment { get; } = new();
 
-    public Task IncrementAsync() => Run(Increment, async () => {
-        var result = await Bus.Publish(new IncrementRequest());
-        if (result.IsSuccess) {
-            Value = result.Value.Value;
-        }
-        return result.Error;
-    });
+    public Task IncrementAsync()
+    {
+        return Run(Increment, async () =>
+        {
+            Result<IncrementResponse> result = await Bus.Send(new IncrementRequest());
+            if(result.IsSuccess)
+            {
+                Value = result.Value.Value;
+            }
+            return result.Error;
+        });
+    }
 }

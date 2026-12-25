@@ -1,5 +1,3 @@
-namespace Terminal.Features.Counter.Slices.Increment;
+namespace Terminal.App.Features.Counter.Slices.Increment;
 
-using ABox.Messages.Contracts;
-
-public sealed record IncrementResponse(int Value) : IResponse;
+public sealed record IncrementResponse(int Value);

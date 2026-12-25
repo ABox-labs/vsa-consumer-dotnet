@@ -1,0 +1,8 @@
+@inherits PresenterComponent<CounterPresenter>
+
+@if(Presenter.Increment.Error is { } error)
+{
+    <p class="error">@error</p>
+}
+<p>Value: @Presenter.Value</p>
+<button disabled="@Presenter.Increment.Busy" @onclick="Presenter.IncrementAsync">Add 1</button>

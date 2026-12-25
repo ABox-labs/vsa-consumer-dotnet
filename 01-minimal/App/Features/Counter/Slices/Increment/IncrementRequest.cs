@@ -1,5 +1,5 @@
-namespace Minimal.Features.Counter.Slices.Increment;
+using ABox.Vsa.Messages;
 
-using Umpire.Vsa.Contracts.Requests;
+namespace Minimal.App.Features.Counter.Slices.Increment;
 
-public sealed record IncrementRequest : IRequest<IncrementResponse>;
+public sealed record IncrementRequest: Request<IncrementResponse>;

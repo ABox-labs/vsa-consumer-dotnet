@@ -1,6 +1,6 @@
 # 04-console
 
-A VSA console app on the [ABox](https://github.com/ABox-labs/vsa) packages: 1 feature and 1 plugin, with no views. The app is a library. The AppHost wrapper runs it, and the `umpire` tool checks it. All packages come from nuget.org, so no token is necessary.
+A VSA console app: 1 feature and 1 plugin, with no views. The app is a library. The AppHost wrapper generates the console project that runs it, and the `umpire` tool checks its architecture.
 
 ## Flow of one run
 
@@ -18,11 +18,10 @@ flowchart LR
 | File | Shows |
 |---|---|
 | `Terminal.csproj` | A library with the AppHost wrapper and the 2 VSA packages |
-| `apphost.json` | The host, the setup method and the root of the operation names |
+| `apphost.json` | The host: `Console` |
 | `.umpireconfig` | The architecture: `VsaArchitecture` |
 | `.config/dotnet-tools.json` | The version of the `umpire` tool |
-| `App/TerminalSetup.cs` | `VsaKernel` installs the modules |
-| `App/Features/Counter/CounterModule.cs` | Registers `CountStore` and `CountWriter` |
+| `App/Features/Counter/CounterInstaller.cs` | Registers `CountStore` and `CountWriter` |
 | `App/Features/Counter/Infrastructure/` | The value in memory, and the output |
 | `App/Features/Counter/Slices/Increment/` | Command, handler, response |
 | `App/Plugins/Journal/Handlers/JournaledHandler.cs` | A handler base class that features use |
