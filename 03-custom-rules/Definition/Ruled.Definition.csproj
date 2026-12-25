@@ -5,6 +5,6 @@
     <ImplicitUsings>enable</ImplicitUsings>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="Umpire.Vsa.Definition" Version="0.2.0-preview.25" PrivateAssets="all" />
+    <PackageReference Include="ABox.Vsa.Rules" Version="0.1.0-preview.6" />
   </ItemGroup>
 </Project>

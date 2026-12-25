@@ -1,13 +1,13 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <!-- The build also writes the app that runs this library, from apphost.json. -->
-  <Sdk Name="ABox.AppHost.Wrapper" Version="0.1.0-preview.8" />
+  <Sdk Name="ABox.AppHost.Wrapper" Version="0.1.0-preview.11" />
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="ABox.Vsa" Version="0.1.0-preview.3" />
-    <PackageReference Include="ABox.Vsa.Rules" Version="0.1.0-preview.3" ExcludeAssets="runtime" PrivateAssets="all" />
+    <PackageReference Include="ABox.Vsa" Version="0.1.0-preview.6" />
+    <PackageReference Include="ABox.Vsa.Rules" Version="0.1.0-preview.6" ExcludeAssets="runtime" PrivateAssets="all" />
   </ItemGroup>
 </Project>

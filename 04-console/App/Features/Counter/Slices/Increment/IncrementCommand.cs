@@ -1,5 +1,10 @@
-namespace Terminal.Features.Counter.Slices.Increment;
+using System.ComponentModel;
+using ABox.Messages.Messages;
 
-using ABox.Messages.Contracts;
+namespace Terminal.App.Features.Counter.Slices.Increment;
 
-public sealed record IncrementCommand(int Times = 3) : ICommand<IncrementResponse>;
+[Description("Adds to the counter.")]
+public sealed record IncrementCommand(int Times = 3): Command<IncrementResponse>
+{
+    public override string Key => "counter/increment";
+}

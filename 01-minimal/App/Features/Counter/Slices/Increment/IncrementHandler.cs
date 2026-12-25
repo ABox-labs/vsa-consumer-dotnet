@@ -1,12 +1,16 @@
-namespace Minimal.Features.Counter.Slices.Increment;
-
+using ABox.Messages.Envelopes;
+using ABox.Messages.Envelopes.Results;
 using Microsoft.Extensions.Logging;
-using Minimal.Features.Counter.Infrastructure;
-using Minimal.Plugins.Journal.Handlers.Requests;
-using Umpire.Messages.Contracts;
+using Minimal.App.Features.Counter.Infrastructure;
+using Minimal.App.Plugins.Journal.Handlers;
 
-sealed class IncrementHandler(CountStore store, ILogger<IncrementHandler> journal)
-    : JournaledHandler<IncrementRequest, IncrementResponse>(journal) {
-    protected override Task<Result<IncrementResponse>> HandleJournaledAsync(IEnvelope<IncrementRequest> envelope) =>
-        Task.FromResult<Result<IncrementResponse>>(new IncrementResponse(store.Increment()));
+namespace Minimal.App.Features.Counter.Slices.Increment;
+
+public sealed class IncrementHandler(CountStore store, ILogger<IncrementHandler> logger)
+    : JournaledHandler<IncrementRequest, IncrementResponse>(logger)
+{
+    protected override Task<Result<IncrementResponse>> HandleJournaledAsync(IEnvelope<IncrementRequest> envelope)
+    {
+        return Task.FromResult<Result<IncrementResponse>>(new IncrementResponse(store.Increment()));
+    }
 }

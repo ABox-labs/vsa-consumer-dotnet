@@ -1,10 +1,15 @@
+using ABox.Umpire.Architectures.Relations.Steps;
+using ABox.Umpire.Architectures.Rules;
+using ABox.Vsa.Rules;
+using ABox.Vsa.Rules.Concepts;
+
 namespace Ruled.Definition;
 
-using Umpire.Architecture;
-using Umpire.Vsa.Definition;
-
-public sealed class RuledArchitecture : VsaArchitecture {
-    protected override void Rules(RuleBook rules) {
-        rules.For<Presenters>().And<Infrastructure>().Under<Feature>().Denies<Plugin>();
+public sealed class RuledArchitecture: VsaArchitecture
+{
+    protected override void DefineRules(RuleBook ruleBook)
+    {
+        base.DefineRules(ruleBook);
+        ruleBook.For<Presenters>().Denies<Infrastructure>().And<Domain>();
     }
 }
