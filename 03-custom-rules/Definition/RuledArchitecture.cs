@@ -1,3 +1,4 @@
+using ABox.Messages.Messages;
 using ABox.Umpire.Architectures.Relations.Steps;
 using ABox.Umpire.Architectures.Rules;
 using ABox.Vsa.Rules;
@@ -10,6 +11,6 @@ public sealed class RuledArchitecture: VsaArchitecture
     protected override void DefineRules(RuleBook ruleBook)
     {
         base.DefineRules(ruleBook);
-        ruleBook.For<Presenters>().Denies<Infrastructure>().And<Domain>();
+        ruleBook.For<Presenters>().Denies<ICommand>();
     }
 }

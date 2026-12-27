@@ -24,6 +24,7 @@ flowchart LR
 | `App/Features/Counter/Infrastructure/CountStore.cs` | The value in memory |
 | `App/Features/Counter/Slices/Increment/` | Request, handler, response |
 | `App/Features/Counter/Presenters/CounterPresenter.cs` | Sends the request, keeps the value |
+| `App/Plugins/Journal/JournalInstaller.cs` | Empty: the rules need one installer in a plugin |
 | `App/Plugins/Journal/Handlers/JournaledHandler.cs` | A handler base class that features use |
 | `App/Views/Root.razor` | The page root: it inherits `ViewsRoot` |
 | `App/Views/Pages/CounterPage.razor` | Injects the presenter |

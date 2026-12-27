@@ -24,6 +24,7 @@ flowchart LR
 | `App/Features/Counter/CounterInstaller.cs` | Registers `CountStore` and `CountWriter` |
 | `App/Features/Counter/Infrastructure/` | The value in memory, and the output |
 | `App/Features/Counter/Slices/Increment/` | Command, handler, response |
+| `App/Plugins/Journal/JournalInstaller.cs` | Empty: the rules need one installer in a plugin |
 | `App/Plugins/Journal/Handlers/JournaledHandler.cs` | A handler base class that features use |
 
 The console host has no log provider, so the console does not show the lines of `JournaledHandler`.

@@ -1,6 +1,6 @@
 # 03-custom-rules
 
-The app of [`01-minimal`](../01-minimal) with one more architecture rule: a presenter must not use the infrastructure or the domain. So a presenter gets its data only through messages.
+The app of [`01-minimal`](../01-minimal) with one more architecture rule: a presenter must not use a command. So a presenter sends requests, and only a host sends commands.
 
 | File | Shows |
 |---|---|
@@ -8,7 +8,7 @@ The app of [`01-minimal`](../01-minimal) with one more architecture rule: a pres
 | `Definition/Ruled.Definition.csproj` | The package `ABox.Vsa.Rules` |
 | `.umpireconfig` | The architecture: `RuledArchitecture` |
 
-The class derives from `VsaArchitecture`. The call to `base` keeps the VSA rules:
+The class derives from `VsaArchitecture`. The call to `base` keeps the VSA rules. `Presenters` is a concept of VSA, and `ICommand` is a type of `ABox.Messages`:
 
 ```csharp
 public sealed class RuledArchitecture: VsaArchitecture
@@ -16,7 +16,7 @@ public sealed class RuledArchitecture: VsaArchitecture
     protected override void DefineRules(RuleBook ruleBook)
     {
         base.DefineRules(ruleBook);
-        ruleBook.For<Presenters>().Denies<Infrastructure>().And<Domain>();
+        ruleBook.For<Presenters>().Denies<ICommand>();
     }
 }
 ```
@@ -32,11 +32,11 @@ To add or replace folders, override `DefinePlacement` in the same way.
 
 ## Break the rule
 
-1. Give `CounterPresenter` a constructor parameter `CountStore store`, and use it.
+1. In `IncrementRequest.cs`, derive the record from `Command<IncrementResponse>`, with `using ABox.Messages.Messages;`.
 2. Run `dotnet umpire validate`. The exit code is 1, and the finding is:
 
 ```text
-error UMP001: Presenters type 'CounterPresenter' uses Infrastructure type 'CountStore', and Presenters denies (Infrastructure | Domain). Fix: remove the use of 'CountStore' from 'CounterPresenter'.
+error UMP001: Presenters type 'CounterPresenter' uses Slice type 'IncrementRequest', and Presenters denies ICommand. Fix: remove the use of 'IncrementRequest' from 'CounterPresenter'.
 ```
 
 With `VsaArchitecture`, the same code has no finding.
