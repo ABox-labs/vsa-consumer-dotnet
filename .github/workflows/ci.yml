@@ -47,8 +47,9 @@ jobs:
           curl -sSf --retry 30 --retry-delay 1 --retry-connrefused http://localhost:5080/ | grep "Value: 0"
           curl -sSf -o /dev/null http://localhost:5080/_framework/blazor.web.js
 
-      - name: Run the operation
+      - name: Run the operation two times, and read the saved value
         if: matrix.host == 'console'
         run: |
-          dotnet run --no-build -- counter increment --times 2 | tee output.txt
-          grep "Count: 2" output.txt
+          dotnet run --no-build -- counter increment --name runs --times 2
+          dotnet run --no-build -- counter increment --name runs | tee output.txt
+          grep '"value": 3' output.txt

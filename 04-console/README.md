@@ -9,8 +9,8 @@ flowchart LR
     C[Command line] --> H[AppHost console]
     H -->|IBus| I[IncrementHandler]
     I -->|derives from| J[JournaledHandler]
-    I --> S[CountStore]
-    I --> W[CountWriter]
+    I --> R[CountRepository]
+    R --> D[Data/Counts]
 ```
 
 ## Files
@@ -21,8 +21,9 @@ flowchart LR
 | `apphost.json` | The host: `Console` |
 | `.umpireconfig` | The architecture: `VsaArchitecture` |
 | `.config/dotnet-tools.json` | The version of the `umpire` tool |
-| `App/Features/Counter/CounterInstaller.cs` | Registers `CountStore` and `CountWriter` |
-| `App/Features/Counter/Infrastructure/` | The value in memory, and the output |
+| `App/Features/Counter/CounterInstaller.cs` | Registers `CountRepository` |
+| `App/Features/Counter/Domain/Count.cs` | The entity |
+| `App/Features/Counter/Infrastructure/CountRepository.cs` | Keeps each entity in a JSON file |
 | `App/Features/Counter/Slices/Increment/` | Command, handler, response |
 | `App/Plugins/Journal/JournalInstaller.cs` | Empty: the rules need one installer in a plugin |
 | `App/Plugins/Journal/Handlers/JournaledHandler.cs` | A handler base class that features use |
@@ -33,15 +34,17 @@ The console host has no log provider, so the console does not show the lines of 
 
 1. Build: `dotnet build Terminal.slnx`.
 2. List the operations: `dotnet run`.
-3. Run the operation: `dotnet run -- counter increment --times 2`.
+3. Run the operation: `dotnet run -- counter increment --name runs --times 2`. Run it again: the value continues.
 4. Install the tool: `dotnet tool restore`.
 5. Check the architecture: `dotnet umpire validate`. A finding gives exit code 1.
 
 ```text
-$ dotnet run -- counter increment --times 2
-Count: 1
-Count: 2
+$ dotnet run -- counter increment --name runs --times 2
 {
   "value": 2
+}
+$ dotnet run -- counter increment --name runs --times 2
+{
+  "value": 4
 }
 ```

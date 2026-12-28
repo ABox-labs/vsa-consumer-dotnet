@@ -1,7 +1,7 @@
 using ABox.Composition;
 using ABox.Composition.Microsoft;
 using ABox.Composition.Scopes;
-using Tested.App.Features.Counter;
+using Tested.App.Features.Counter.Presenters;
 
 namespace Tested.Tests;
 
@@ -15,7 +15,7 @@ public abstract class CounterTest
     [SetUp]
     public void Compose()
     {
-        root = new CompositionRoot().Detect(typeof(CounterInstaller).Assembly).Build(new MicrosoftBridge());
+        root = new CompositionRoot().Detect(typeof(CounterPresenter).Assembly).Build(new MicrosoftBridge());
         scope = root.CreateChild();
     }
 

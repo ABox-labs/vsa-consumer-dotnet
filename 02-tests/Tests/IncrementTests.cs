@@ -12,10 +12,21 @@ public sealed class IncrementTests: CounterTest
     {
         IBus bus = Services.GetRequiredService<IBus>();
 
-        Result<IncrementResponse> first = await bus.Send(new IncrementRequest());
-        Result<IncrementResponse> second = await bus.Send(new IncrementRequest());
+        Result<IncrementResponse> first = await bus.Send(new IncrementRequest("clicks"));
+        Result<IncrementResponse> second = await bus.Send(new IncrementRequest("clicks"));
 
         Assert.That(first.Value, Is.EqualTo(new IncrementResponse(1)));
         Assert.That(second.Value, Is.EqualTo(new IncrementResponse(2)));
+    }
+
+    [Test]
+    public async Task Each_name_has_its_own_count()
+    {
+        IBus bus = Services.GetRequiredService<IBus>();
+
+        await bus.Send(new IncrementRequest("clicks"));
+        Result<IncrementResponse> other = await bus.Send(new IncrementRequest("visits"));
+
+        Assert.That(other.Value, Is.EqualTo(new IncrementResponse(1)));
     }
 }

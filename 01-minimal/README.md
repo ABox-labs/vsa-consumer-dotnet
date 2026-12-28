@@ -9,7 +9,8 @@ flowchart LR
     V[CounterPanel] --> P[CounterPresenter]
     P -->|IBus| H[IncrementHandler]
     H -->|derives from| J[JournaledHandler]
-    H --> S[CountStore]
+    H --> R[IRepository]
+    R --> C[Count]
 ```
 
 ## Files
@@ -20,8 +21,7 @@ flowchart LR
 | `apphost.json` | The host: `Web` |
 | `.umpireconfig` | The architecture: `VsaArchitecture` |
 | `.config/dotnet-tools.json` | The version of the `umpire` tool |
-| `App/Features/Counter/CounterInstaller.cs` | Registers `CountStore` |
-| `App/Features/Counter/Infrastructure/CountStore.cs` | The value in memory |
+| `App/Features/Counter/Domain/Count.cs` | The entity that `IRepository` keeps in memory |
 | `App/Features/Counter/Slices/Increment/` | Request, handler, response |
 | `App/Features/Counter/Presenters/CounterPresenter.cs` | Sends the request, keeps the value |
 | `App/Plugins/Journal/JournalInstaller.cs` | Empty: the rules need one installer in a plugin |

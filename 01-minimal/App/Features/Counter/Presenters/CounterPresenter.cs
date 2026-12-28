@@ -7,6 +7,8 @@ namespace Minimal.App.Features.Counter.Presenters;
 
 public sealed class CounterPresenter(IBus bus): Presenter(bus)
 {
+    private const string Name = "clicks";
+
     public int Value { get; private set; }
 
     public OpState Increment { get; } = new();
@@ -15,7 +17,7 @@ public sealed class CounterPresenter(IBus bus): Presenter(bus)
     {
         return Run(Increment, async () =>
         {
-            Result<IncrementResponse> result = await Bus.Send(new IncrementRequest());
+            Result<IncrementResponse> result = await Bus.Send(new IncrementRequest(Name));
             if(result.IsSuccess)
             {
                 Value = result.Value.Value;
