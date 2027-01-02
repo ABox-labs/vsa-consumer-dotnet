@@ -1,5 +1,3 @@
 {
-  "hosts": ["Console"],
-  "setup": "Terminal.TerminalSetup.Install",
-  "discovery": { "groupRoot": "Terminal.Features" }
+  "hosts": ["Console"]
 }

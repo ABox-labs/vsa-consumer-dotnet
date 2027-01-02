@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "isRoot": true,
+  "tools": {
+    "abox.umpire.host": {
+      "version": "0.2.0-preview.2",
+      "commands": ["umpire"],
+      "rollForward": false
+    }
+  }
+}

@@ -1,18 +1,28 @@
-namespace Minimal.Features.Counter.Presenters;
+using ABox.Messages.Bus;
+using ABox.Messages.Envelopes.Results;
+using ABox.Vsa.Presenters;
+using Minimal.App.Features.Counter.Slices.Increment;
 
-using Minimal.Features.Counter.Slices.Increment;
-using Umpire.Messages.Contracts;
-using Umpire.Vsa.Presenters;
+namespace Minimal.App.Features.Counter.Presenters;
 
-public sealed class CounterPresenter(IBus bus) : Presenter(bus) {
+public sealed class CounterPresenter(IBus bus): Presenter(bus)
+{
+    private const string Name = "clicks";
+
     public int Value { get; private set; }
+
     public OpState Increment { get; } = new();
 
-    public Task IncrementAsync() => Run(Increment, async () => {
-        var result = await Bus.Publish(new IncrementRequest());
-        if (result.IsSuccess) {
-            Value = result.Value.Value;
-        }
-        return result.Error;
-    });
+    public Task IncrementAsync()
+    {
+        return Run(Increment, async () =>
+        {
+            Result<IncrementResponse> result = await Bus.Send(new IncrementCommand(Name));
+            if(result.IsSuccess)
+            {
+                Value = result.Value.Value;
+            }
+            return result.Error;
+        });
+    }
 }
