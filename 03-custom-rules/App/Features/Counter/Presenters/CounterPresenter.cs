@@ -17,7 +17,7 @@ public sealed class CounterPresenter(IBus bus): Presenter(bus)
     {
         return Run(Increment, async () =>
         {
-            Result<IncrementResponse> result = await Bus.Send(new IncrementRequest(Name));
+            Result<IncrementResponse> result = await Bus.Send(new IncrementCommand(Name));
             if(result.IsSuccess)
             {
                 Value = result.Value.Value;

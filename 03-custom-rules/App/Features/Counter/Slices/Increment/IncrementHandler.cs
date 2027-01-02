@@ -8,9 +8,9 @@ using Ruled.App.Plugins.Journal.Handlers;
 namespace Ruled.App.Features.Counter.Slices.Increment;
 
 public sealed class IncrementHandler(IRepository<Count, string> counts, ILogger<IncrementHandler> logger)
-    : JournaledHandler<IncrementRequest, IncrementResponse>(logger)
+    : JournaledHandler<IncrementCommand, IncrementResponse>(logger)
 {
-    protected override async Task<Result<IncrementResponse>> HandleJournaledAsync(IEnvelope<IncrementRequest> envelope)
+    protected override async Task<Result<IncrementResponse>> HandleJournaledAsync(IEnvelope<IncrementCommand> envelope)
     {
         string name = envelope.Message.Name;
         Count count = await counts.GetAsync(name, envelope.Cancellation) ?? new Count(name);

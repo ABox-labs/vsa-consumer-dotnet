@@ -22,8 +22,8 @@ flowchart LR
 | `.umpireconfig` | The architecture: `VsaArchitecture` |
 | `.config/dotnet-tools.json` | The version of the `umpire` tool |
 | `App/Features/Counter/Domain/Count.cs` | The entity that `IRepository` keeps in memory |
-| `App/Features/Counter/Slices/Increment/` | Request, handler, response |
-| `App/Features/Counter/Presenters/CounterPresenter.cs` | Sends the request, keeps the value |
+| `App/Features/Counter/Slices/Increment/` | Command, handler, response |
+| `App/Features/Counter/Presenters/CounterPresenter.cs` | Sends the command, keeps the value |
 | `App/Plugins/Journal/JournalInstaller.cs` | Empty: the rules need one installer in a plugin |
 | `App/Plugins/Journal/Handlers/JournaledHandler.cs` | A handler base class that features use |
 | `App/Views/Root.razor` | The page root: it inherits `ViewsRoot` |
@@ -33,6 +33,6 @@ flowchart LR
 ## Run and check
 
 1. Run: `dotnet run`.
-2. Open http://localhost:5080 and click **Add 1**. The log shows `Journal: IncrementRequest gave IncrementResponse { Value = 1 }`.
+2. Open http://localhost:5080 and click **Add 1**. The log shows `Journal: IncrementCommand gave IncrementResponse { Value = 1 }`.
 3. Install the tool: `dotnet tool restore`.
 4. Check the architecture: `dotnet umpire validate`. A finding gives exit code 1.

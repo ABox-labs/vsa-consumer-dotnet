@@ -9,8 +9,8 @@ flowchart LR
     C[Command line] --> H[AppHost console]
     H -->|IBus| I[IncrementHandler]
     I -->|derives from| J[JournaledHandler]
-    I --> R[CountRepository]
-    R --> D[Data/Counts]
+    I --> R[JsonFileRepository]
+    R --> D[Data/]
 ```
 
 ## Files
@@ -21,9 +21,8 @@ flowchart LR
 | `apphost.json` | The host: `Console` |
 | `.umpireconfig` | The architecture: `VsaArchitecture` |
 | `.config/dotnet-tools.json` | The version of the `umpire` tool |
-| `App/Features/Counter/CounterInstaller.cs` | Registers `CountRepository` |
+| `App/Features/Counter/CounterInstaller.cs` | Registers `JsonFileRepository`, so each run reads the values of the earlier runs |
 | `App/Features/Counter/Domain/Count.cs` | The entity |
-| `App/Features/Counter/Infrastructure/CountRepository.cs` | Keeps each entity in a JSON file |
 | `App/Features/Counter/Slices/Increment/` | Command, handler, response |
 | `App/Plugins/Journal/JournalInstaller.cs` | Empty: the rules need one installer in a plugin |
 | `App/Plugins/Journal/Handlers/JournaledHandler.cs` | A handler base class that features use |

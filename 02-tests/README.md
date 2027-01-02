@@ -5,12 +5,12 @@ The app of [`01-minimal`](../01-minimal) with tests in `Tests/`. The tests compo
 | File | Shows |
 |---|---|
 | `Tests/CounterTest.cs` | Composes the app for each test |
-| `Tests/IncrementTests.cs` | Two requests give 1, then 2, and each name has its own count |
-| `Tests/CounterPresenterTests.cs` | The value of the presenter follows the request |
+| `Tests/IncrementTests.cs` | Two commands give 1, then 2, and each name has its own count |
+| `Tests/CounterPresenterTests.cs` | The value of the presenter follows the command |
 | `Tests/Tested.Tests.csproj` | NUnit and `ABox.Composition.Microsoft` |
 | `global.json` | Microsoft.Testing.Platform for `dotnet test` |
 
-`Detect` finds the installers of the app and of VSA. Each test has its own root, so no value goes from one test to another:
+`Detect` finds the installers of the app and of VSA. The tests of one run share the entities in memory, so each test uses its own names:
 
 ```csharp
 root = new CompositionRoot().Detect(typeof(CounterPresenter).Assembly).Build(new MicrosoftBridge());
